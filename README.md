@@ -32,6 +32,19 @@ Site name, description, nav and stage labels are in `src/consts.ts`. Colours and
 
 The entries in `src/content/` and the bracketed text on `/about/` are placeholders from the design; replace them with your own.
 
+## Deploying
+
+The site deploys to GitHub Pages with GitHub Actions:
+
+- `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` (or by hand from the Actions tab).
+- `.github/workflows/check.yml` type-checks and builds every pull request.
+
+One-time setup in the repository's **Settings**:
+
+1. **Pages** → *Build and deployment* → Source: **GitHub Actions**.
+2. **Pages** → *Custom domain*: `catarina.orcinha.com` (also set by `public/CNAME`), then tick **Enforce HTTPS** once the certificate is issued.
+3. At your DNS provider, add a `CNAME` record for `catarina` pointing to `catarina-o.github.io`.
+
 ## Feeds
 
 - RSS: `/rss.xml` (essays and notes)
