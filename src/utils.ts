@@ -5,7 +5,7 @@ type Dated = { data: { date: Date; draft?: boolean } };
 const byDateDesc = (a: Dated, b: Dated) => b.data.date.valueOf() - a.data.date.valueOf();
 
 /** Published entries, newest first. Drafts show in `astro dev` only. */
-export async function getPublished<C extends 'essays' | 'notes' | 'photographs'>(
+export async function getPublished<C extends 'essays' | 'notes'>(
   collection: C,
 ): Promise<CollectionEntry<C>[]> {
   const entries = (await getCollection(collection)) as CollectionEntry<C>[];
@@ -30,7 +30,6 @@ const fmt = (opts: Intl.DateTimeFormatOptions) => (d: Date) =>
 
 export const formatDate = fmt({ day: 'numeric', month: 'short', year: 'numeric' });
 export const formatDayMonth = fmt({ day: 'numeric', month: 'short' });
-export const formatMonthYear = fmt({ month: 'short', year: 'numeric' });
 export const formatLong = fmt({ day: 'numeric', month: 'long', year: 'numeric' });
 
 /** The most recent date anything on the site was written or updated. */
@@ -38,7 +37,6 @@ export async function lastTended(): Promise<Date> {
   const all: Dated[] = [
     ...(await getPublished('essays')),
     ...(await getPublished('notes')),
-    ...(await getPublished('photographs')),
   ];
   const dates = all.flatMap((e) => {
     const d = e.data as { date: Date; updated?: Date };
