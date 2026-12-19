@@ -1,0 +1,51 @@
+---
+import { NAV, SITE_TITLE } from '../consts';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <a href="/" class="site-name">{SITE_TITLE}</a>
+  <nav aria-label="Main">
+    {
+      NAV.map((item) => (
+        <a href={item.href} aria-current={path.startsWith(item.href) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px 32px;
+    padding: 36px 0 0;
+  }
+  .site-name {
+    font-family: var(--serif-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 27px;
+    letter-spacing: -0.01em;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 28px;
+    font-size: 17px;
+  }
+  nav a {
+    padding: 6px 0;
+  }
+  nav a[aria-current='page'] {
+    color: var(--leaf);
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+</style>

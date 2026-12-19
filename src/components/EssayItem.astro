@@ -1,0 +1,47 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STAGES } from '../consts';
+import { formatDate, readingTime } from '../utils';
+import StageIcon from './StageIcon.astro';
+
+interface Props {
+  essay: CollectionEntry<'essays'>;
+}
+const { essay } = Astro.props;
+const { title, description, date, stage } = essay.data;
+---
+
+<article class="essay">
+  <h3><a href={`/essays/${essay.id}/`}>{title}</a></h3>
+  <p>{description}</p>
+  <div class="meta">
+    <StageIcon stage={stage} />
+    <span>{STAGES[stage].label}</span>
+    <time datetime={date.toISOString()}>{formatDate(date)}</time>
+    <span>{readingTime(essay.body)}</span>
+  </div>
+</article>
+
+<style>
+  .essay {
+    padding: 0 0 34px;
+    margin: 0 0 34px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .essay:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+  }
+  h3 {
+    margin: 0 0 10px;
+    font-size: clamp(28px, 3.4vw, 36px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  p {
+    margin: 0 0 16px;
+    max-width: 580px;
+    color: var(--ink-soft);
+  }
+</style>

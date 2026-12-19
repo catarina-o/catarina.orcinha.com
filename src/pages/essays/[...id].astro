@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { getPublished, readingTime } from '../../utils';
+
+export async function getStaticPaths() {
+  const essays = await getPublished('essays');
+  return essays.map((essay) => ({ params: { id: essay.id }, props: { essay } }));
+}
+
+const { essay } = Astro.props;
+const { Content } = await render(essay);
+---
+
+<Post
+  kind="Essay"
+  backHref="/essays/"
+  title={essay.data.title}
+  description={essay.data.description}
+  date={essay.data.date}
+  updated={essay.data.updated}
+  stage={essay.data.stage}
+  readingTime={readingTime(essay.body)}
+>
+  <Content />
+</Post>

@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import PlantIllustration from '../components/PlantIllustration.astro';
+import StageLegend from '../components/StageLegend.astro';
+import Shelf from '../components/Shelf.astro';
+import EssayItem from '../components/EssayItem.astro';
+import NoteCard from '../components/NoteCard.astro';
+import PhotoCard from '../components/PhotoCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects, getPublished } from '../utils';
+
+const essays = (await getPublished('essays')).slice(0, 3);
+const notes = (await getPublished('notes')).slice(0, 3);
+const photographs = (await getPublished('photographs')).slice(0, 3);
+const projects = (await getProjects()).slice(0, 2);
+---
+
+<Base>
+  <section class="hero">
+    <div class="hero__text">
+      <p class="eyebrow">A slowly growing corner of the internet</p>
+      <h1>Long thoughts, small notes, and things I’m still working out.</h1>
+      <p class="hero__lede">
+        I write essays when an idea needs room and notes when it doesn’t. I also share photographs and
+        projects as they happen. Nothing here is finished, so every piece says how grown it is.
+      </p>
+    </div>
+    <div class="hero__art">
+      <PlantIllustration />
+    </div>
+  </section>
+
+  <StageLegend />
+
+  {
+    essays.length > 0 && (
+      <Shelf
+        id="essays"
+        title="Essays"
+        blurb="Long, opinionated, tended slowly."
+        more={{ href: '/essays/', label: 'All essays' }}
+      >
+        {essays.map((essay) => (
+          <EssayItem essay={essay} />
+        ))}
+      </Shelf>
+    )
+  }
+
+  {
+    notes.length > 0 && (
+      <Shelf
+        id="notes"
+        title="Notes"
+        blurb="Loose, short, and allowed to be wrong."
+        more={{ href: '/notes/', label: 'All notes' }}
+      >
+        <div class="grid" style="--min: 190px">
+          {notes.map((note) => (
+            <NoteCard note={note} />
+          ))}
+        </div>
+      </Shelf>
+    )
+  }
+
+  {
+    photographs.length > 0 && (
+      <Shelf
+        id="photographs"
+        title="Photographs"
+        blurb="Small sets, one place at a time."
+        more={{ href: '/photographs/', label: 'All photographs' }}
+      >
+        <div class="grid" style="--min: 140px">
+          {photographs.map((set) => (
+            <PhotoCard set={set} />
+          ))}
+        </div>
+      </Shelf>
+    )
+  }
+
+  {
+    projects.length > 0 && (
+      <Shelf
+        id="projects"
+        title="Projects"
+        blurb="Small things I made and still use."
+        more={{ href: '/projects/', label: 'All projects' }}
+      >
+        <div class="grid" style="--min: 250px; gap: 32px">
+          {projects.map((project) => (
+            <ProjectCard project={project} />
+          ))}
+        </div>
+      </Shelf>
+    )
+  }
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px 64px;
+    padding: 72px 0 36px;
+  }
+  .hero__text {
+    flex: 1 1 440px;
+    min-width: 0;
+  }
+  h1 {
+    margin: 0 0 28px;
+    font-weight: 300;
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .hero__lede {
+    margin: 0;
+    max-width: 540px;
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .hero__art {
+    flex: 0 1 300px;
+    min-width: 200px;
+    margin: 0 auto;
+  }
+</style>

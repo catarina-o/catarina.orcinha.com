@@ -1,0 +1,38 @@
+# catarina.orcinha.com
+
+A personal blog / digital garden built with [Astro](https://astro.build), using the "Garden" design direction.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # local dev server at http://localhost:4321 (drafts visible)
+npm run build    # static site in dist/
+npm run preview  # serve the built site
+npm run check    # type-check
+```
+
+## Writing
+
+Everything lives in `src/content/` as Markdown:
+
+| Folder | Front matter |
+| --- | --- |
+| `essays/` | `title`, `description`, `date`, `stage`, optional `updated`, `draft` |
+| `notes/` | `title`, `summary`, `date`, optional `stage` (default `seedling`), `draft` |
+| `photographs/` | `title`, `place`, `date`, optional `tint`, `cover`, `coverAlt`, `photos` (list of `src`, `alt`, `caption`), `draft` |
+| `projects/` | `title`, `description`, `year`, `stage`, optional `url`, `order` |
+
+`stage` is one of `seedling`, `budding`, `evergreen`. The file name becomes the URL (`essays/my-post.md` → `/essays/my-post/`).
+Drafts (`draft: true`) appear in `npm run dev` only.
+
+Photos go next to their Markdown file (e.g. `src/content/photographs/harbour/01.jpg`) and are referenced with a relative path; Astro optimises them at build time.
+
+Site name, description, nav and stage labels are in `src/consts.ts`. Colours and type are CSS variables at the top of `src/styles/global.css`.
+
+The entries in `src/content/` and the bracketed text on `/about/` are placeholders from the design; replace them with your own.
+
+## Feeds
+
+- RSS: `/rss.xml` (essays and notes)
+- Sitemap: `/sitemap-index.xml`

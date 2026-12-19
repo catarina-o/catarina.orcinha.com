@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import NoteCard from '../../components/NoteCard.astro';
+import { getPublished } from '../../utils';
+
+const notes = await getPublished('notes');
+---
+
+<Base title="Notes" description="Loose, short notes that are allowed to be wrong.">
+  <PageIntro eyebrow="Notes" title="Loose, short, and allowed to be wrong." lede="Small observations and half-thoughts. Some of them grow into essays." />
+  <div class="grid" style="--min: 230px">
+    {notes.map((note) => <NoteCard note={note} />)}
+  </div>
+  {notes.length === 0 && <p>Nothing planted here yet.</p>}
+</Base>

@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getProjects } from '../../utils';
+
+const projects = await getProjects();
+---
+
+<Base title="Projects" description="Small things I made and still use.">
+  <PageIntro eyebrow="Projects" title="Small things I made and still use." />
+  <div class="grid" style="--min: 280px; gap: 40px 32px">
+    {projects.map((project) => <ProjectCard project={project} />)}
+  </div>
+</Base>

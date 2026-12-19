@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import Post from '../../layouts/Post.astro';
+import { getPublished } from '../../utils';
+
+export async function getStaticPaths() {
+  const notes = await getPublished('notes');
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+---
+
+<Post
+  kind="Note"
+  backHref="/notes/"
+  title={note.data.title}
+  description={note.data.summary}
+  date={note.data.date}
+  stage={note.data.stage}
+>
+  <Content />
+</Post>

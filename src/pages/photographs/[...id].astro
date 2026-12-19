@@ -1,0 +1,86 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import { formatMonthYear, getPublished } from '../../utils';
+
+export async function getStaticPaths() {
+  const sets = await getPublished('photographs');
+  return sets.map((set) => ({ params: { id: set.id }, props: { set } }));
+}
+
+const { set } = Astro.props;
+const { title, place, date, tint, photos } = set.data;
+const { Content } = await render(set);
+const count = photos.length;
+---
+
+<Base title={title} description={`${place}, ${formatMonthYear(date)}`}>
+  <PageIntro eyebrow="Photographs" title={title}>
+    <p class="meta">
+      {place} · {formatMonthYear(date)}{count > 0 && ` · ${count} photograph${count === 1 ? '' : 's'}`}
+    </p>
+  </PageIntro>
+
+  <div class="prose intro-text"><Content /></div>
+
+  {
+    count > 0 ? (
+      <div class="photos">
+        {photos.map((p) => (
+          <figure>
+            <Image src={p.src} alt={p.alt} widths={[480, 800, 1200]} sizes="(min-width: 1080px) 500px, 100vw" />
+            {p.caption && <figcaption>{p.caption}</figcaption>}
+          </figure>
+        ))}
+      </div>
+    ) : (
+      <div class="placeholder" style={`background:${tint}`}>
+        <span>Photographs for {place} go here.</span>
+      </div>
+    )
+  }
+
+  <p class="back"><a href="/photographs/" class="link-accent">← All photographs</a></p>
+</Base>
+
+<style>
+  .intro-text:empty {
+    display: none;
+  }
+  .intro-text {
+    margin-bottom: 48px;
+  }
+  .photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+    gap: 40px 24px;
+  }
+  figure {
+    margin: 0;
+  }
+  figure img {
+    width: 100%;
+    border-radius: 2px;
+  }
+  figcaption {
+    margin-top: 10px;
+    font-size: 16px;
+    font-style: italic;
+    color: var(--ink-muted);
+  }
+  .placeholder {
+    aspect-ratio: 16 / 9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    color: var(--ink-muted);
+    font-size: 16px;
+  }
+  .back {
+    margin: 56px 0 0;
+    font-size: 17px;
+  }
+</style>

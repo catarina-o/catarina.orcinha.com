@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { STAGES } from '../consts';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+const { project } = Astro.props;
+const { title, description, year, stage, url } = project.data;
+const href = `/projects/${project.id}/`;
+---
+
+<article class="project">
+  <h3><a href={href}>{title}</a></h3>
+  <p>{description}</p>
+  <p class="project__meta">
+    {STAGES[stage].label} · {year}
+    {
+      url && (
+        <>
+          {' · '}
+          <a href={url} class="link-accent" rel="noopener">
+            Visit →
+          </a>
+        </>
+      )
+    }
+  </p>
+</article>
+
+<style>
+  .project {
+    border-top: 1px solid var(--ink);
+    padding-top: 18px;
+  }
+  h3 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    letter-spacing: -0.015em;
+  }
+  p {
+    margin: 0 0 14px;
+    color: var(--ink-soft);
+    font-size: 17px;
+    line-height: 1.5;
+  }
+  .project__meta {
+    margin: 0;
+    font-size: 15px;
+    color: var(--ink-muted);
+  }
+</style>

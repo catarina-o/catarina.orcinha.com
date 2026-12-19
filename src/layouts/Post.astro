@@ -1,0 +1,82 @@
+---
+import Base from './Base.astro';
+import StageIcon from '../components/StageIcon.astro';
+import { STAGES, type Stage } from '../consts';
+import { formatDate } from '../utils';
+
+interface Props {
+  kind: 'Essay' | 'Note';
+  backHref: string;
+  title: string;
+  description: string;
+  date: Date;
+  updated?: Date;
+  stage: Stage;
+  readingTime?: string;
+}
+const { kind, backHref, title, description, date, updated, stage, readingTime } = Astro.props;
+---
+
+<Base title={title} description={description} type="article">
+  <article class="post">
+    <header class="post__head">
+      <p class="eyebrow"><a href={backHref}>{kind}s</a></p>
+      <h1>{title}</h1>
+      {kind === 'Essay' && <p class="post__dek">{description}</p>}
+      <div class="meta">
+        <StageIcon stage={stage} />
+        <span><strong>{STAGES[stage].label}</strong> · {STAGES[stage].blurb}</span>
+        <span>Planted <time datetime={date.toISOString()}>{formatDate(date)}</time></span>
+        {
+          updated && (
+            <span>
+              Last tended <time datetime={updated.toISOString()}>{formatDate(updated)}</time>
+            </span>
+          )
+        }
+        {readingTime && <span>{readingTime}</span>}
+      </div>
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+    <p class="post__back"><a href={backHref} class="link-accent">← All {kind.toLowerCase()}s</a></p>
+  </article>
+</Base>
+
+<style>
+  .post__head {
+    padding: 72px 0 40px;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--rule);
+    max-width: 820px;
+  }
+  .post__head .eyebrow a:hover {
+    color: var(--ink);
+  }
+  h1 {
+    margin: 0 0 20px;
+    font-weight: 300;
+    font-size: clamp(38px, 5.6vw, 62px);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .post__dek {
+    margin: 0 0 24px;
+    max-width: 620px;
+    font-size: 22px;
+    line-height: 1.45;
+    font-style: italic;
+    color: var(--ink-soft);
+    text-wrap: pretty;
+  }
+  .meta strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .post__back {
+    margin: 56px 0 0;
+    font-size: 17px;
+  }
+</style>
