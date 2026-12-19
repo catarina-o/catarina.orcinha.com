@@ -1,0 +1,41 @@
+---
+import { STAGES, type Stage } from '../consts';
+import StageIcon from './StageIcon.astro';
+
+const stages = Object.entries(STAGES) as [Stage, (typeof STAGES)[Stage]][];
+---
+
+<ul class="legend" aria-label="How grown each piece is">
+  {
+    stages.map(([key, s]) => (
+      <li>
+        <StageIcon stage={key} size={22} />
+        <span>
+          <strong>{s.label}</strong> · {s.blurb}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .legend {
+    list-style: none;
+    margin: 0;
+    padding: 20px 0 56px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 40px;
+    font-size: 16px;
+    color: var(--ink-soft);
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+</style>

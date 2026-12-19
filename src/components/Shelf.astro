@@ -1,0 +1,21 @@
+---
+interface Props {
+  id?: string;
+  title: string;
+  blurb: string;
+  more?: { href: string; label: string };
+  headingLevel?: 'h2' | 'h1';
+}
+const { id, title, blurb, more, headingLevel: H = 'h2' } = Astro.props;
+---
+
+<section id={id} class="shelf">
+  <div class="shelf__label">
+    <H>{title}</H>
+    <p>{blurb}</p>
+    {more && <a href={more.href} class="shelf__more link-accent">{more.label}</a>}
+  </div>
+  <div class="shelf__body">
+    <slot />
+  </div>
+</section>

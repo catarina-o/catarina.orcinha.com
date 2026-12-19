@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import EssayItem from '../../components/EssayItem.astro';
+import { getPublished } from '../../utils';
+
+const essays = await getPublished('essays');
+const years = [...new Set(essays.map((e) => e.data.date.getUTCFullYear()))];
+---
+
+<Base title="Essays" description="Long, opinionated essays, tended slowly.">
+  <PageIntro eyebrow="Essays" title="Long, opinionated, tended slowly." lede="Pieces that needed room. Each one says how grown it is, and I keep going back to the young ones." />
+  {
+    years.map((year) => (
+      <section class="shelf">
+        <div class="shelf__label">
+          <h2>{year}</h2>
+        </div>
+        <div class="shelf__body">
+          {essays
+            .filter((e) => e.data.date.getUTCFullYear() === year)
+            .map((essay) => (
+              <EssayItem essay={essay} />
+            ))}
+        </div>
+      </section>
+    ))
+  }
+  {essays.length === 0 && <p>Nothing planted here yet.</p>}
+</Base>

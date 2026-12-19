@@ -1,0 +1,29 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import StageIcon from '../../components/StageIcon.astro';
+import { STAGES } from '../../consts';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, description, year, stage, url } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={description}>
+  <PageIntro eyebrow="Projects" title={title} lede={description}>
+    <div class="meta" style="margin-top: 24px">
+      <StageIcon stage={stage} />
+      <span>{STAGES[stage].label}</span>
+      <span>{year}</span>
+      {url && <a href={url} class="link-accent" rel="noopener">Visit →</a>}
+    </div>
+  </PageIntro>
+  <div class="prose"><Content /></div>
+  <p style="margin: 56px 0 0; font-size: 17px"><a href="/projects/" class="link-accent">← All projects</a></p>
+</Base>

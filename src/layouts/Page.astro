@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+
+interface Props {
+  frontmatter: { title: string; lede?: string; description?: string };
+}
+const { title, lede, description } = Astro.props.frontmatter;
+---
+
+<Base title={title} description={description ?? lede}>
+  <PageIntro title={title} lede={lede} />
+  <div class="prose">
+    <slot />
+  </div>
+</Base>
