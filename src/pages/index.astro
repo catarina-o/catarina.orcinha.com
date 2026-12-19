@@ -5,13 +5,11 @@ import StageLegend from '../components/StageLegend.astro';
 import Shelf from '../components/Shelf.astro';
 import EssayItem from '../components/EssayItem.astro';
 import NoteCard from '../components/NoteCard.astro';
-import PhotoCard from '../components/PhotoCard.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getProjects, getPublished } from '../utils';
 
 const essays = (await getPublished('essays')).slice(0, 3);
 const notes = (await getPublished('notes')).slice(0, 3);
-const photographs = (await getPublished('photographs')).slice(0, 3);
 const projects = (await getProjects()).slice(0, 2);
 ---
 
@@ -21,8 +19,8 @@ const projects = (await getProjects()).slice(0, 2);
       <p class="eyebrow">A slowly growing corner of the internet</p>
       <h1>Long thoughts, small notes, and things I’m still working out.</h1>
       <p class="hero__lede">
-        I write essays when an idea needs room and notes when it doesn’t. I also share photographs and
-        projects as they happen. Nothing here is finished, so every piece says how grown it is.
+        I write essays when an idea needs room and notes when it doesn’t. I also share projects as
+        they happen. Nothing here is finished, so every piece says how grown it is.
       </p>
     </div>
     <div class="hero__art">
@@ -58,23 +56,6 @@ const projects = (await getProjects()).slice(0, 2);
         <div class="grid" style="--min: 190px">
           {notes.map((note) => (
             <NoteCard note={note} />
-          ))}
-        </div>
-      </Shelf>
-    )
-  }
-
-  {
-    photographs.length > 0 && (
-      <Shelf
-        id="photographs"
-        title="Photographs"
-        blurb="Small sets, one place at a time."
-        more={{ href: '/photographs/', label: 'All photographs' }}
-      >
-        <div class="grid" style="--min: 140px">
-          {photographs.map((set) => (
-            <PhotoCard set={set} />
           ))}
         </div>
       </Shelf>
