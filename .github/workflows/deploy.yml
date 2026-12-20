@@ -20,7 +20,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # Type-checks, then builds. If either fails, nothing is uploaded and the
+      # deploy job below (which needs this one) never runs, so the live site
+      # stays on the last good version.
       - uses: withastro/action@v6
+        with:
+          build-cmd: npm run check && npm run build && test -f dist/index.html
 
   deploy:
     needs: build
