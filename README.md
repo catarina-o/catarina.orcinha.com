@@ -33,7 +33,7 @@ The entries in `src/content/` and the bracketed text on `/about/` are placeholde
 
 The site deploys to GitHub Pages with GitHub Actions:
 
-- `.github/workflows/deploy.yml` builds and publishes the site on every push to `main` (or by hand from the Actions tab).
+- `.github/workflows/deploy.yml` type-checks, builds and publishes the site on every push to `main` (or by hand from the Actions tab). The deploy job only runs if the check and build both succeed; otherwise the live site stays on its last good version.
 - `.github/workflows/check.yml` type-checks and builds every pull request.
 
 One-time setup in the repository's **Settings**:
