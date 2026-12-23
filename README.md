@@ -25,6 +25,8 @@ Everything lives in `src/content/` as Markdown:
 `stage` is one of `seedling`, `budding`, `evergreen`. The file name becomes the URL (`essays/my-post.md` → `/essays/my-post/`).
 Drafts (`draft: true`) appear in `npm run dev` only.
 
+Write with normal capitals: the site shows all text in lowercase (`text-transform` on `body` in `src/styles/global.css`), except the word "I", which `src/middleware.ts` keeps capitalised, and code, which stays as written.
+
 Site name, description, nav and stage labels are in `src/consts.ts`. Colours and type are CSS variables at the top of `src/styles/global.css`.
 
 `src/content/` has one example essay, note and project to copy when writing your own; delete them once you have real ones. The bracketed text on `/about/` is a placeholder too.

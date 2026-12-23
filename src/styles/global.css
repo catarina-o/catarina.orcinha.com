@@ -52,9 +52,11 @@ body {
   text-transform: lowercase;
 }
 
-/* Code is case-sensitive, so show it exactly as written. */
+/* Code is case-sensitive, so show it exactly as written. The word "I" is
+   marked by src/middleware.ts and stays a capital too. */
 code,
-pre {
+pre,
+.keep-case {
   text-transform: none;
 }
 
