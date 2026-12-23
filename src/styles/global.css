@@ -155,7 +155,7 @@ h3 {
 .grid {
   display: grid;
   gap: 20px;
-  grid-template-columns: repeat(auto-fit, minmax(min(var(--min, 190px), 100%), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--min, 190px), 100%), 1fr));
 }
 
 /* Long-form text */
