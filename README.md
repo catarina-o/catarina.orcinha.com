@@ -27,7 +27,7 @@ Drafts (`draft: true`) appear in `npm run dev` only.
 
 Site name, description, nav and stage labels are in `src/consts.ts`. Colours and type are CSS variables at the top of `src/styles/global.css`.
 
-The entries in `src/content/` and the bracketed text on `/about/` are placeholders from the design; replace them with your own.
+`src/content/` has one example essay, note and project to copy when writing your own; delete them once you have real ones. The bracketed text on `/about/` is a placeholder too.
 
 ## Deploying
 
