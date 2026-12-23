@@ -46,6 +46,16 @@ body {
   font-size: 19px;
   line-height: 1.55;
   text-rendering: optimizeLegibility;
+  /* Everything on the site is shown in lowercase. The words themselves keep
+     their normal capitals, so page titles, the RSS feed and search results
+     still read properly. */
+  text-transform: lowercase;
+}
+
+/* Code is case-sensitive, so show it exactly as written. */
+code,
+pre {
+  text-transform: none;
 }
 
 a {
@@ -96,9 +106,8 @@ h3 {
 
 .eyebrow {
   margin: 0 0 22px;
-  font-size: 15px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 16px;
+  letter-spacing: 0.02em;
   color: var(--leaf);
   font-weight: 500;
 }
