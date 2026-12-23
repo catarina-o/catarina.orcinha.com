@@ -46,3 +46,11 @@ export async function lastTended(): Promise<Date> {
 }
 
 export type { CollectionKey };
+
+/**
+ * Text in the site's lowercase style, for places CSS can't reach (like the
+ * browser tab title): everything lowercase except the word "I".
+ */
+export function toSiteCase(text: string): string {
+  return text.toLowerCase().replace(/(?<![\p{L}\p{N}_])i(?![\p{L}\p{N}_])/gu, 'I');
+}
